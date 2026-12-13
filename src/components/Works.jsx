@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { cats } from '../images'
 import Viewer from './Viewer'
 
+// n = número, key = carpeta, t = título, d = descripción (2 líneas)
 const CATS = [
   { n: '01', key: 'moda-editorial', t: 'fashion_editorial', d: ['Moda y editorial.', 'Sesiones de estudio y locación.'] },
   { n: '02', key: 'producto', t: 'product', d: ['Producto para marcas.', 'Comida, bebidas y objetos.'] },
@@ -12,11 +13,14 @@ const CATS = [
 ]
 
 export default function Works() {
+  // open = categoría abierta en el visor (null = ninguna)
   const [open, setOpen] = useState(null)
+
   return (
     <section id="works">
       <span className="lbl">(works)</span>
       <h2>works.webp</h2>
+
       {CATS.map((c) => {
         const list = cats[c.key] || []
         return (
@@ -35,6 +39,7 @@ export default function Works() {
           </div>
         )
       })}
+
       {open && <Viewer cat={open} onClose={() => setOpen(null)} />}
     </section>
   )

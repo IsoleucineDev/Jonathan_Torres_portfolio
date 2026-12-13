@@ -1,9 +1,11 @@
+// Pide a Vite todas las fotos de src/assets/images/<carpeta>/
 const files = import.meta.glob('./assets/images/*/*.{jpg,jpeg,png,webp}', {
   eager: true,
   query: '?url',
   import: 'default',
 })
 
+// cats.cosplay = lista de fotos de la carpeta cosplay, etc.
 export const cats = {}
 Object.entries(files)
   .sort(([a], [b]) => a.localeCompare(b, undefined, { numeric: true }))

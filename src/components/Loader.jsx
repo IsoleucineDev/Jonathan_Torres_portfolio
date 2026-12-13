@@ -2,10 +2,11 @@ import { useEffect, useState } from 'react'
 import { cats } from '../images'
 
 export default function Loader({ onDone }) {
-  const [p, setP] = useState(0)
-  const [out, setOut] = useState(false)
+  const [p, setP] = useState(0)       // porcentaje 0 a 100
+  const [out, setOut] = useState(false) // true = desvanecer
 
   useEffect(() => {
+    // Si el sistema pide menos movimiento, saltamos la animación.
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
       onDone()
       return
@@ -28,7 +29,12 @@ export default function Loader({ onDone }) {
   return (
     <div className={'ld' + (out ? ' out' : '')}>
       <div className="ld-box">
-        <img src={cats.yo?.[0]} alt="" style={{ clipPath: `inset(${100 - p}% 0 ${100 - p}% 0)` }} />
+        {/* La foto se revela desde el centro hacia arriba y abajo. */}
+        <img
+          src={cats.yo?.[0]}
+          alt=""
+          style={{ clipPath: `inset(${100 - p}% 0 ${100 - p}% 0)` }}
+        />
         <p>loading... {p}%</p>
       </div>
     </div>

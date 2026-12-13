@@ -9,7 +9,7 @@ export default function App() {
   const [loading, setLoading] = useState(true)
   return (
     <>
-      {loading && <Loader onDone={() => setLoading(false)} />}
+      {/*loading && <Loader onDone={() => setLoading(false)} />*/}
 	  <Header /> 
 	  <main> 
 	  	<Hero />

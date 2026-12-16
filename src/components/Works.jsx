@@ -1,58 +1,49 @@
 import { useState } from 'react'
 import { cats } from '../images'
 import Viewer from './Viewer'
+import Reveal from './Reveal'
 
-<<<<<<< HEAD
-=======
-// n = número, key = carpeta, t = título, d = descripción (2 líneas)
->>>>>>> hero-windows
+// n = número, key = carpeta, t = título
 const CATS = [
-  { n: '01', key: 'moda-editorial', t: 'fashion_editorial', d: ['Moda y editorial.', 'Sesiones de estudio y locación.'] },
-  { n: '02', key: 'producto', t: 'product', d: ['Producto para marcas.', 'Comida, bebidas y objetos.'] },
-  { n: '03', key: 'inmobiliario', t: 'real_estate', d: ['Espacios y propiedades.', 'Interiores y exteriores.'] },
-  { n: '04', key: 'eventos', t: 'events', d: ['Cobertura de eventos.', 'Desfiles, lucha libre y más.'] },
-  { n: '05', key: 'conciertos', t: 'concerts', d: ['Música en vivo.', 'Escenario y público.'] },
-  { n: '06', key: 'cosplay', t: 'cosplay', d: ['Retrato de personajes.', 'Convenciones y sesiones.'] },
+  { n: '01', key: 'moda-editorial', t: 'fashion_editorial' },
+  { n: '02', key: 'producto', t: 'product' },
+  { n: '03', key: 'inmobiliario', t: 'real_estate' },
+  { n: '04', key: 'eventos', t: 'events' },
+  { n: '05', key: 'conciertos', t: 'concerts' },
+  { n: '06', key: 'cosplay', t: 'cosplay' },
 ]
 
 export default function Works() {
-<<<<<<< HEAD
-  const [open, setOpen] = useState(null)
-=======
-  // open = categoría abierta en el visor (null = ninguna)
-  const [open, setOpen] = useState(null)
+  const [open, setOpen] = useState(null) // categoría abierta en el visor
 
->>>>>>> hero-windows
   return (
     <section id="works">
-      <span className="lbl">(works)</span>
-      <h2>works.webp</h2>
-<<<<<<< HEAD
-=======
+      <Reveal>
+        <span className="lbl">(works)</span>
+        <h2>works.webp</h2>
+      </Reveal>
 
->>>>>>> hero-windows
-      {CATS.map((c) => {
-        const list = cats[c.key] || []
-        return (
-          <div className="row" key={c.key}>
-            <span className="n">{c.n}</span>
-            <div>
-              <h3>{c.t}</h3>
-              <p>{c.d[0]}<br />{c.d[1]}</p>
-              {list.length
-                ? <button className="lk" onClick={() => setOpen(c)}>ver lista</button>
-                : <span className="lbl">(sin fotos todavía)</span>}
-            </div>
-            <div className="th">
-              {list.length ? <img src={list[0]} alt="" loading="lazy" /> : 'espacio libre'}
-            </div>
-          </div>
-        )
-      })}
-<<<<<<< HEAD
-=======
+      <Reveal>
+        <div className="cards">
+          {CATS.map((c) => {
+            const list = cats[c.key] || []
+            if (!list.length) {
+              return <div className="card empty" key={c.key}>{c.n}: {c.t} (espacio libre)</div>
+            }
+            return (
+              <button className="card" key={c.key} onClick={() => setOpen(c)}>
+                <img src={list[0]} alt="" loading="lazy" />
+                <span className="card-count">{list.length} fotos</span>
+                <span className="card-info">
+                  <span className="card-n">{c.n}</span>
+                  <span className="card-t">{c.t}</span>
+                </span>
+              </button>
+            )
+          })}
+        </div>
+      </Reveal>
 
->>>>>>> hero-windows
       {open && <Viewer cat={open} onClose={() => setOpen(null)} />}
     </section>
   )

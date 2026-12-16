@@ -1,33 +1,23 @@
 import { cats } from '../images'
 
-<<<<<<< HEAD
-export default function Marquee(){
-	const fotos = cats.producto 
+const ORDER = ['producto', 'cosplay', 'eventos', 'moda-editorial', 'conciertos', 'inmobiliario']
 
-	return(
-		<div className="viewport">
-			<div className="track">
-				{[...photos, ...photos].map((src, i) => (
-					<img key={i} src={src} alt="" />
-				))}
-			</div>
-		</div>
-	)
-
-=======
 export default function Marquee() {
-  const photos = cats.producto || []
+  // Reparte: 1ª foto de cada categoría, luego la 2ª de cada una, luego la 3ª.
+  const photos = [0, 1, 2]
+    .flatMap((i) => ORDER.map((c) => (cats[c] || [])[i]))
+    .filter(Boolean)
+
+  if (!photos.length) return null
 
   return (
-    // viewport = ventana quieta que recorta; track = tira que se mueve.
     <div className="viewport">
       <div className="track">
-        {/* Fotos duplicadas para que el loop no tenga salto. */}
+        {/* Duplicadas para que el loop no tenga salto. */}
         {[...photos, ...photos].map((src, i) => (
           <img key={i} src={src} alt="" />
         ))}
       </div>
     </div>
   )
->>>>>>> hero-windows
 }

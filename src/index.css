@@ -1,10 +1,11 @@
-/* ========== Variables: colores y tipografías ========== */
+/* ========== Variables ========== */
 :root {
-  --bg: #000;
-  --ink: #efede8;
-  --mute: #8b8982;
-  --acc: #ffc933;
-  --line: #2b2a27;
+  --bg: #0E241C;      /* fondo verde oscuro */
+  --pink: #B54880;    /* detalles: barras, botones */
+  --yellow: #E1EDA0;  /* detalles: números, hover, foco */
+  --ink: #EEF1E4;     /* texto claro */
+  --mute: #9DB3A6;    /* texto secundario */
+  --line: #24473A;    /* líneas finas */
   --d: Anton, Impact, "Arial Narrow", sans-serif;
   --b: "Hanken Grotesk", system-ui, sans-serif;
   color-scheme: dark;
@@ -17,163 +18,173 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.5 v
 a { color: inherit; }
 img { display: block; max-width: 100%; }
 h1, h2, h3 { margin: 0; font-weight: 400; font-family: var(--d); }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+h2 { font-size: clamp(36px, 7vw, 84px); line-height: 1; margin: 6px 0 36px; }
+.lbl { color: var(--mute); font-size: 14px; }
 
-/* Empuja el contenido hacia abajo para que el encabezado fijo no lo tape. */
-main { padding-top: 60px; }
+main { padding-top: 76px; }
+section { padding: 72px 32px; border-bottom: 1px solid var(--line); scroll-margin-top: 70px; }
 
-/* Todas las secciones: aire alrededor y una línea fina al final. */
-section {
-  padding: 72px 72px;
-  border-bottom: 1px solid var(--line);
+/* ========== Botones ========== */
+.btn {
+  display: inline-block;
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--bg);
+  text-decoration: none;
+  font-size: 14px;
+  transition: background .25s;
 }
+.btn:hover { background: var(--yellow); }
+.btn.pink { background: var(--pink); color: var(--ink); }
+.btn.pink:hover { background: var(--yellow); color: var(--bg); }
 
-/* ========== Header (encabezado fijo) ========== */
+/* ========== Texto que rueda (Roll) ========== */
+.roll { display: inline-block; overflow: hidden; height: 1.4em; line-height: 1.4; vertical-align: bottom; }
+.roll > span { display: block; transition: transform .4s cubic-bezier(.7, 0, .2, 1); }
+a:hover .roll > span { transform: translateY(-100%); }
+
+/* ========== Aparecer al hacer scroll (Reveal) ========== */
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity .8s, transform .8s cubic-bezier(.2, .7, .2, 1); }
+.reveal.in { opacity: 1; transform: none; }
+
+/* ========== Header ========== */
 .hd {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 50; /* queda por encima de todo lo demás */
-  display: flex;
-  justify-content: space-between; /* logo a la izquierda, menú a la derecha */
-  align-items: center;
-  padding: 12px 20px;
-  border-bottom: 1px solid var(--line);
-  background: var(--bg);
+  position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+  padding: 14px 20px;
+  pointer-events: none; /* deja pasar el clic donde no hay nada */
 }
+.hd > * { pointer-events: auto; }
+.hd-logo { font: 400 24px var(--d); }
+.hd-right { justify-self: end; }
 
-.hd nav {
-  display: flex;
-  gap: 18px;
+.pill-nav {
+  display: flex; gap: 4px; padding: 5px;
+  border: 1px solid var(--ink); border-radius: 12px; background: var(--bg);
 }
-
-.hd a { text-decoration: none; }
-.hd a:hover { color: var(--acc); }
-
-/* ========== Hero (escenario) ========== */
-
-/* Texto del hero, por si lo usas más adelante. */
-.hero h1 {
-  font-size: clamp(64px, 17vw, 260px);
-  line-height: 1.3;
-  text-transform: uppercase;
+.pill-nav a {
+  padding: 6px 14px; border-radius: 8px;
+  text-decoration: none; font-size: 14px; text-transform: uppercase; letter-spacing: .04em;
+  transition: background .25s;
 }
+.pill-nav a:hover { background: var(--pink); }
 
-.hero p {
-  max-width: 34ch;
-  margin: 18px 0 40px;
-  color: var(--mute);
-}
+/* ========== Hero ========== */
+.hero { padding-bottom: 0; }
+.hero h1 { font-size: clamp(64px, 17vw, 260px); line-height: .86; text-transform: uppercase; }
+.hero h1 span { color: var(--pink); }
+.hero-row { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; margin: 28px 0 48px; }
+.hero-row p { margin: 0; max-width: 34ch; color: var(--mute); }
 
-/* Punto de referencia: todo lo "absolute" de adentro se posiciona respecto a esto. */
-.stage {
-  position: relative;
-  height: 90vh;
-  padding: 0;       /* anula el padding general de section */
-  overflow: hidden; /* evita barras de scroll si algo se sale */
-}
-
-/* Truco para centrar: la esquina va al 50% y se corre hacia atrás la mitad de su tamaño. */
-.stage .center {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  height: 85%;
-  width: auto;
-}
-
-/* ========== Floating window (ventana flotante) ========== */
-
-/* absolute: sale del flujo normal para colocarla con top/left. */
-.win {
-  position: absolute;
-  width: 240px;
-  border: 1px solid var(--ink);
-  background: var(--bg);
-}
-
-/* Barra de título: nombre a la izquierda, "x" a la derecha. */
-.win-bar {
-  display: flex;
-  justify-content: space-between;
-  padding: 4px 8px;
-  font: 13px/1.4 monospace;
-  border-bottom: 1px solid var(--ink);
-}
-
-/* El marco que recorta la foto ampliada. */
-.win-view {
-  aspect-ratio: 4 / 3;
-  overflow: hidden;
-}
-
-/* La foto llena el marco sin deformarse. */
-.win-view img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-/* ========== Marquee (tira de fotos en loop) ========== */
-
-/* La ventana quieta: recorta lo que se sale. */
+/* ========== Marquee ========== */
+.hero .viewport { margin: 0 -32px; border-top: 1px solid var(--line); }
 .viewport { overflow: hidden; }
-
-/* La tira: fotos en fila, tan ancha como todas juntas, y en movimiento. */
-.track {
-  display: flex;
-  gap: 10px;
-  width: max-content;
-  animation: slide 28s linear infinite;
-}
-
-/* Al pasar el mouse sobre la ventana, la tira se detiene. */
+.track { display: flex; gap: 10px; width: max-content; padding: 10px 0; animation: slide 70s linear infinite; }
 .viewport:hover .track { animation-play-state: paused; }
+.track img { height: min(40vh, 320px); width: auto; }
+@keyframes slide { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
-.track img { height: 300px; width: auto; }
-
-/* Guion del movimiento: de su lugar a la mitad de su ancho, hacia la izquierda. */
-@keyframes slide {
-  from { transform: translateX(0); }
-  to   { transform: translateX(-50%); }
-}
-
-/* ========== Loader (pantalla de carga) ========== */
+/* ========== Loader ========== */
 .ld { position: fixed; inset: 0; z-index: 100; background: var(--bg); display: grid; place-items: center; transition: opacity .5s; }
 .ld.out { opacity: 0; }
 .ld-box { width: min(52vw, 300px); }
 .ld-box img { width: 100%; aspect-ratio: 4/5; object-fit: cover; }
-.ld-box p { margin: 14px 0 0; font: 400 24px var(--d); }
+.ld-box p { margin: 14px 0 0; font: 400 24px var(--d); color: var(--yellow); }
 
-/* ========== Works (lista de categorías) ========== */
-.lbl { color: var(--mute); font-size: 14px; }
-h2 { font-size: clamp(36px, 7vw, 84px); line-height: 1; margin: 6px 0 36px; }
-.row { display: grid; grid-template-columns: 56px 1fr 140px; gap: 8px 20px; align-items: center; padding: 20px 0; border-top: 1px solid var(--line); }
-.row .n { font: 400 30px var(--d); color: var(--acc); }
-.row h3 { font-size: 30px; line-height: 1.1; margin-bottom: 6px; }
-.row p { margin: 0 0 8px; max-width: 44ch; color: var(--mute); }
-.lk { all: unset; cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }
-.lk:hover { color: var(--acc); }
-.lk:focus-visible, .ov button:focus-visible { outline: 2px solid var(--acc); outline-offset: 3px; }
-.th { aspect-ratio: 4/5; background: #0e0e0d; border: 1px dashed #44423d; display: grid; place-items: center; color: var(--mute); font-size: 12px; text-align: center; padding: 8px; overflow: hidden; }
-.th img { width: 100%; height: 100%; object-fit: cover; }
+/* ========== Works (tarjetas) ========== */
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+.card {
+  all: unset; box-sizing: border-box;
+  position: relative; display: block; overflow: hidden; cursor: pointer;
+  aspect-ratio: 4/5; border: 1px solid var(--line); background: #0a1b15;
+}
+.card:focus-visible { outline: 2px solid var(--yellow); outline-offset: 3px; }
+.card img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.8); transition: transform .6s cubic-bezier(.2, .7, .2, 1), filter .4s; }
+.card:hover img { transform: scale(1.06); filter: none; }
+.card-count { position: absolute; top: 10px; right: 10px; padding: 2px 10px; border-radius: 999px; background: var(--pink); font-size: 12px; }
+.card-info {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  display: flex; justify-content: space-between; align-items: flex-end;
+  padding: 36px 12px 12px;
+  background: linear-gradient(transparent, rgba(14, 36, 28, .95));
+}
+.card-n { font: 400 30px var(--d); color: var(--yellow); }
+.card-t { font: 400 22px var(--d); text-transform: uppercase; }
+.card.empty { display: grid; place-items: center; border-style: dashed; color: var(--mute); font-size: 13px; text-align: center; cursor: default; }
 
-/* ========== Viewer (visor de fotos a pantalla completa) ========== */
-.ov { position: fixed; inset: 0; z-index: 90; background: #000; display: grid; grid-template-rows: auto 1fr auto; padding: 12px 16px; }
-.ov-bar { display: flex; justify-content: space-between; gap: 12px; align-items: center; flex-wrap: wrap; }
-.ov button { all: unset; cursor: pointer; padding: 6px 10px; border: 1px solid var(--line); }
-.ov button:hover { border-color: var(--acc); }
-.ov-big { min-height: 0; display: grid; place-items: center; padding: 12px 0; }
-.ov-big img { max-height: 100%; max-width: 100%; object-fit: contain; }
-.ov-strip { display: flex; gap: 6px; overflow-x: auto; }
-.ov-strip img { height: 56px; width: auto; opacity: .5; cursor: pointer; }
-.ov-strip img.on { opacity: 1; outline: 1px solid var(--acc); }
+/* ========== Ventana (barra de título) ========== */
+.win { position: absolute; width: 240px; border: 1px solid var(--pink); background: var(--bg); }
+.win-bar {
+  display: flex; justify-content: space-between; gap: 12px;
+  padding: 4px 8px; background: var(--pink); color: var(--ink);
+  font: 13px/1.4 monospace;
+}
+.win-view { aspect-ratio: 4/3; overflow: hidden; }
+.win-view img { width: 100%; height: 100%; object-fit: cover; }
 
-/* ========== Celular (pantallas de hasta 640px) ========== */
-@media (max-width: 640px) {
-  .row { grid-template-columns: 40px 1fr; }
-  .row .th { grid-column: 2; max-width: 160px; }
+/* ========== Visor ========== */
+.ov {
+  position: fixed; inset: 0; z-index: 90; background: var(--bg);
+  display: grid; grid-template-columns: 300px 1fr 120px; grid-template-rows: 1fr auto;
+  gap: 16px; padding: 20px;
+}
+.ov button { all: unset; cursor: pointer; }
+.ov button:focus-visible { outline: 2px solid var(--yellow); outline-offset: 3px; }
+.ov-close { position: absolute; top: 16px; right: 16px; padding: 6px 12px; border: 1px solid var(--line); }
+.ov-close:hover { border-color: var(--yellow); }
+
+.ov-thumbs { grid-column: 1; grid-row: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-content: start; overflow-y: auto; }
+.ov-thumbs img { width: 100%; aspect-ratio: 1; object-fit: cover; border: 1px solid var(--line); opacity: .5; cursor: pointer; transition: opacity .2s; }
+.ov-thumbs img:hover { opacity: .85; }
+.ov-thumbs img.on { opacity: 1; border-color: var(--yellow); }
+
+.ov-big { grid-column: 2; grid-row: 1; min-height: 0; display: grid; place-items: center; }
+.win-frame { max-width: 100%; border: 1px solid var(--pink); background: var(--bg); }
+.win-frame img { width: auto; max-width: 100%; max-height: calc(100vh - 210px); object-fit: contain; animation: fadein .4s; }
+@keyframes fadein { from { opacity: 0; transform: scale(.98); } to { opacity: 1; transform: none; } }
+
+.ov-info { grid-column: 1 / 3; grid-row: 2; }
+.ov-info h3 { font-size: 28px; margin: 4px 0; text-transform: uppercase; color: var(--yellow); }
+
+.ov-nav { grid-column: 3; grid-row: 1 / 3; align-self: end; display: grid; gap: 12px; }
+.ov-nav button { position: relative; width: 90px; justify-self: end; }
+.ov-nav img { width: 90px; height: 90px; object-fit: cover; border: 1px solid var(--line); }
+.ov-nav button:hover img { border-color: var(--yellow); }
+.ov-nav span {
+  position: absolute; left: -24px; bottom: 8px; padding: 2px 12px;
+  background: var(--pink); border-radius: 999px; font-size: 14px;
+}
+
+/* ========== Profile ========== */
+.profile { display: grid; grid-template-columns: minmax(240px, 360px) 1fr; gap: 40px; align-items: start; }
+.profile p { margin: 0 0 14px; max-width: 46ch; color: var(--mute); }
+
+/* ========== Contact y footer ========== */
+.mail { display: inline-block; font: 400 clamp(28px, 6vw, 72px)/1.2 var(--d); text-decoration: none; color: var(--yellow); }
+.mail:hover { color: var(--pink); }
+.ft { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding: 20px 32px; color: var(--mute); font-size: 14px; }
+
+/* ========== Celular ========== */
+@media (max-width: 760px) {
   section { padding: 56px 16px; }
+  .hero .viewport { margin: 0 -16px; }
+  .hd { grid-template-columns: 1fr; justify-items: center; }
+  .hd-logo, .hd-right { display: none; }
+  .cards { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+  .profile { grid-template-columns: 1fr; }
+  .ov { grid-template-columns: 1fr; grid-template-rows: auto 1fr auto auto; }
+  .ov-thumbs { grid-column: 1; grid-template-columns: repeat(6, 1fr); }
+  .ov-big { grid-column: 1; grid-row: 2; }
+  .ov-info { grid-column: 1; grid-row: 3; }
+  .ov-nav { grid-column: 1; grid-row: 4; grid-auto-flow: column; }
+  .win-frame img { max-height: calc(100vh - 360px); }
+}
+
+/* ========== Menos movimiento ========== */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .track { animation: none; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .roll > span, .card img { transition: none; }
 }

@@ -1,10 +1,9 @@
 import { cats } from '../images'
 import Roll from './Roll'
 
-// CAMBIA este texto por la presentación real de Jonathan.
 const TEXT = [
-  'Texto de ejemplo: aquí va una presentación corta de Jonathan.',
-  'Segunda línea de ejemplo: qué fotografía, dónde trabaja y cómo colaborar.',
+  'Soy Jonathan, fotógrafo. Busco la luz, el momento y el gesto que hacen que una foto se quede.',
+  'Moda, editorial, producto, inmuebles, eventos, conciertos y cosplay. Si tienes una idea, cuéntamela y la convertimos en fotos.',
 ]
 
 export default function Profile() {

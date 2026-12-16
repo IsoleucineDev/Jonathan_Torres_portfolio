@@ -11,9 +11,15 @@ export default function Contact() {
         <p className="lead">Escribe con la fecha, el lugar y el tipo de sesión.</p>
         <a className="mail" href={`mailto:${EMAIL}`}><Roll>{EMAIL}</Roll></a>
       </section>
+
       <footer className="ft">
         <span>© 2026 Jonathan Torres</span>
-        <span>Sitio web: IsoleucineDev</span>
+        <span>
+          Desarrollado por{' '}
+          <a href="https://isoleucinedev.netlify.app/" target="_blank" rel="noopener">
+            IsoleucineDev
+          </a>
+        </span>
       </footer>
     </>
   )

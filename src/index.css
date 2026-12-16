@@ -248,3 +248,7 @@ a:hover .roll > span { transform: translateY(-100%); }
   .hd-nav { gap: 12px; font-size: .8125rem; }
   .logo { padding: 6px 10px; }
 }
+
+/* Enlace de crédito en el footer. */
+.ft a { color: var(--paper); text-underline-offset: 4px; }
+.ft a:hover { color: var(--lime); }

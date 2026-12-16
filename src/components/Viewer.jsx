@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 // useState guarda un valor que, al cambiar, redibuja el componente.
 // useEffect corre código "por fuera" del dibujo (aquí, el teclado).
 import { useEffect, useState } from 'react'
@@ -26,6 +27,27 @@ export default function Viewer({ cat, onClose }) {
     }
     addEventListener('keydown', onKey)
     // Al cerrar el visor, quita el atajo para que no se acumule.
+=======
+import { useEffect, useState } from 'react'
+import { cats } from '../images'
+
+// 5 -> "005"
+const pad = (n) => String(n).padStart(3, '0')
+
+export default function Viewer({ cat, onClose }) {
+  const list = cats[cat.key] || []
+  const n = list.length
+  const [i, setI] = useState(0) // índice de la foto actual
+
+  // Atajos de teclado: flechas y Escape.
+  useEffect(() => {
+    const onKey = (e) => {
+      if (e.key === 'Escape') onClose()
+      if (n && e.key === 'ArrowLeft') setI((v) => (v - 1 + n) % n)
+      if (n && e.key === 'ArrowRight') setI((v) => (v + 1) % n)
+    }
+    addEventListener('keydown', onKey)
+>>>>>>> hero-windows
     return () => removeEventListener('keydown', onKey)
   }, [n, onClose])
 
@@ -40,11 +62,15 @@ export default function Viewer({ cat, onClose }) {
           <button onClick={onClose}>cerrar</button>
         </span>
       </div>
+<<<<<<< HEAD
 
       {/* La foto grande: la que está en la posición i de la lista. */}
       <div className="ov-big"><img src={list[i]} alt="" /></div>
 
       {/* Tira de miniaturas. La actual lleva la clase "on" (más brillante). */}
+=======
+      <div className="ov-big"><img src={list[i]} alt="" /></div>
+>>>>>>> hero-windows
       <div className="ov-strip">
         {list.map((src, j) => (
           <img

@@ -21,10 +21,16 @@ export default function Profile() {
         )}
         <div>
           {TEXT.map((t) => <p key={t}>{t}</p>)}
-          <a className="btn" href="https://instagram.com/jonathan.ttv"
-             target="_blank" rel="noopener">
-            <Roll>@jonathan.ttv</Roll>
-          </a>
+          <div className="links">
+            <a className="btn" href="https://instagram.com/jonathan.ttv"
+               target="_blank" rel="noopener">
+              <Roll>@jonathan.ttv</Roll>
+            </a>
+            <a className="btn ghost" href="https://www.behance.net/torreshctor1"
+               target="_blank" rel="noopener">
+              <Roll>Behance</Roll>
+            </a>
+          </div>
         </div>
       </div>
     </section>

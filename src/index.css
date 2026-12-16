@@ -252,3 +252,9 @@ a:hover .roll > span { transform: translateY(-100%); }
 /* Enlace de crédito en el footer. */
 .ft a { color: var(--paper); text-underline-offset: 4px; }
 .ft a:hover { color: var(--lime); }
+
+/* Grupo de enlaces (teléfono, redes). */
+.links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+
+/* El correo es largo: letra más chica y que parta línea si hace falta. */
+.mail { font-size: clamp(1.1rem, 3.6vw, 2.75rem); overflow-wrap: anywhere; }

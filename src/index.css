@@ -258,3 +258,8 @@ a:hover .roll > span { transform: translateY(-100%); }
 
 /* El correo es largo: letra más chica y que parta línea si hace falta. */
 .mail { font-size: clamp(1.1rem, 3.6vw, 2.75rem); overflow-wrap: anywhere; }
+
+/* Tamaño de respaldo del nombre: el real lo calcula Hero.jsx midiendo la palabra. */
+.hero h1 { font-size: 10vw; }
+/* inline-block para poder medir el ancho real del texto (no el de la caja). */
+.ln > span { display: inline-block; vertical-align: top; }

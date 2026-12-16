@@ -6,6 +6,26 @@ import Roll from './Roll'
 export default function Hero({ ready }) {
   const root = useRef(null) // la sección
   const af = useRef(null)   // el cuadro de enfoque
+  const title = useRef(null) // el h1
+
+  // Ajusta el tamaño del nombre para que la línea más larga llene el ancho.
+  useEffect(() => {
+    const el = title.current
+    const fit = () => {
+      el.style.fontSize = '100px' // medimos con un tamaño de referencia
+      const widest = Math.max(
+        ...Array.from(el.querySelectorAll('.ln > span'), (s) => s.offsetWidth)
+      )
+      // Regla de tres: si a 100px mide "widest", ¿qué tamaño mide el ancho disponible?
+      const size = Math.floor((100 * el.clientWidth) / widest * 0.985)
+      el.style.fontSize = `${Math.min(size, 300)}px`
+    }
+    fit()
+    // Cuando la fuente termina de cargar, la palabra cambia de ancho: medimos otra vez.
+    document.fonts?.ready.then(fit)
+    addEventListener('resize', fit)
+    return () => removeEventListener('resize', fit)
+  }, [])
 
   useEffect(() => {
     // En pantallas táctiles o con "menos movimiento" no hay cuadro de enfoque.
@@ -48,7 +68,7 @@ export default function Hero({ ready }) {
     <section id="home" ref={root} className={'hero corners' + (ready ? ' go' : '')}>
       <div className="af" ref={af} aria-hidden="true" />
 
-      <h1 aria-label="Jonathan Torres">
+      <h1 ref={title} aria-label="Jonathan Torres">
         <span className="ln"><span>Jonathan</span></span>
         <span className="ln"><span>Torres</span></span>
       </h1>

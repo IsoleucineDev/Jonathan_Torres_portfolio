@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react'
 import { sessions } from '../images'
 
 const pad = (n) => String(n).padStart(2, '0')
+// Una foto suelta (sin subcarpeta) trae la extensión en su id.
+const isLoose = (id) => /\.(jpe?g|png|webp)$/i.test(id)
 
 export default function Viewer({ cat, onClose }) {
   const list = sessions[cat.key] || []
@@ -12,33 +14,36 @@ export default function Viewer({ cat, onClose }) {
   const session = list[s]
   const photos = session ? session.photos : []
 
-  // Cambia de sesión (+1 siguiente, -1 anterior) y vuelve a la primera foto.
   const go = (d) => {
     setS((v) => (v + d + n) % n)
     setF(0)
   }
 
-  // Teclado: Escape cierra, flechas cambian de foto.
+  // Teclado: Escape cierra. Las flechas cambian de foto; si la sesión
+  // tiene una sola foto, cambian de sesión.
   useEffect(() => {
     const count = photos.length
     const onKey = (e) => {
       if (e.key === 'Escape') onClose()
-      if (count && e.key === 'ArrowLeft') setF((v) => (v - 1 + count) % count)
-      if (count && e.key === 'ArrowRight') setF((v) => (v + 1) % count)
+      const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0
+      if (!d) return
+      if (count > 1) setF((v) => (v + d + count) % count)
+      else if (n > 1) { setS((v) => (v + d + n) % n); setF(0) }
     }
     addEventListener('keydown', onKey)
     return () => removeEventListener('keydown', onKey)
-  }, [photos.length, onClose])
+  }, [photos.length, n, onClose])
 
   if (!session) return null
 
   const prev = list[(s - 1 + n) % n].photos[0]
   const next = list[(s + 1) % n].photos[0]
-  const title = session.id.replace(/\.[^.]+$/, '').replace(/[-_]/g, ' ')
+  const loose = isLoose(session.id)
+  const title = loose ? cat.label : session.id.replace(/[-_]/g, ' ')
 
   return (
     <div className="ov" role="dialog" aria-modal="true" aria-label={title}>
-      <button className="ov-close" onClick={onClose} aria-label="cerrar">x</button>
+      <button className="ov-close" onClick={onClose}>cerrar</button>
 
       {/* Miniaturas de la sesión (arriba a la izquierda). */}
       <div className="ov-thumbs">
@@ -48,20 +53,20 @@ export default function Viewer({ cat, onClose }) {
         ))}
       </div>
 
-      {/* Foto grande dentro de una ventana con barra de título. */}
+      {/* Foto grande con barra de título y esquinas de encuadre. */}
       <div className="ov-big">
-        <div className="win-frame">
+        <div className="win-frame corners">
           <div className="win-bar">
-            <span>{cat.t}_{pad(f + 1)}.jpg</span>
+            <span>{cat.key}_{pad(f + 1)}.jpg</span>
             <span>{f + 1} / {photos.length}</span>
           </div>
-          {/* key hace que la animación de entrada se repita al cambiar de foto. */}
+          {/* key repite la animación de entrada al cambiar de foto. */}
           <img key={photos[f]} src={photos[f]} alt="" />
         </div>
       </div>
 
       <div className="ov-info">
-        <span className="lbl">#{cat.t}</span>
+        <span className="lbl">{loose ? 'Foto' : 'Sesión'} {s + 1} de {n}</span>
         <h3>{title}</h3>
       </div>
 

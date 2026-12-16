@@ -1,22 +1,28 @@
 import Roll from './Roll'
 
-const LINKS = ['home', 'works', 'profile', 'contact']
+// id = destino del enlace, label = texto visible
+const LINKS = [
+  { id: 'home', label: 'inicio' },
+  { id: 'works', label: 'trabajo' },
+  { id: 'profile', label: 'perfil' },
+  { id: 'contact', label: 'contacto' },
+]
 
 export default function Header() {
   return (
     <header className="hd">
-      <b className="hd-logo">jt:ttv</b>
+      {/* Logo: las iniciales dentro de las esquinas del visor. */}
+      <a className="logo corners" href="#home" aria-label="Jonathan Torres, inicio">JT</a>
 
-      {/* Menú en píldora, centrado. */}
-      <nav className="pill-nav">
+      <nav className="hd-nav">
         {LINKS.map((l) => (
-          <a key={l} href={`#${l}`}><Roll>{l}</Roll></a>
+          <a key={l.id} href={`#${l.id}`}><Roll>{l.label}</Roll></a>
         ))}
       </nav>
 
-      <a className="btn hd-right" href="https://instagram.com/jonathan.ttv"
+      <a className="btn" href="https://instagram.com/jonathan.ttv"
          target="_blank" rel="noopener">
-        <Roll>Instagram ↗</Roll>
+        <Roll>Instagram</Roll>
       </a>
     </header>
   )

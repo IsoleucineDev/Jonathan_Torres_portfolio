@@ -1,4 +1,3 @@
-import Reveal from './Reveal'
 import Roll from './Roll'
 
 // CAMBIA este correo por el real.
@@ -8,15 +7,13 @@ export default function Contact() {
   return (
     <>
       <section id="contact">
-        <Reveal>
-          <span className="lbl">(contact)</span>
-          <h2>contact.txt</h2>
-          <a className="mail" href={`mailto:${EMAIL}`}><Roll>{EMAIL}</Roll></a>
-        </Reveal>
+        <h2>Contacto</h2>
+        <p className="lead">Escribe con la fecha, el lugar y el tipo de sesión.</p>
+        <a className="mail" href={`mailto:${EMAIL}`}><Roll>{EMAIL}</Roll></a>
       </section>
       <footer className="ft">
         <span>© 2026 Jonathan Torres</span>
-        <span>web: IsoleucineDev</span>
+        <span>Sitio web: IsoleucineDev</span>
       </footer>
     </>
   )

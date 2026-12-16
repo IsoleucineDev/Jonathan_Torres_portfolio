@@ -1,6 +1,4 @@
 import { cats } from '../images'
-import FloatingWindow from './FloatingWindow'
-import Reveal from './Reveal'
 import Roll from './Roll'
 
 // CAMBIA este texto por la presentación real de Jonathan.
@@ -14,23 +12,21 @@ export default function Profile() {
 
   return (
     <section id="profile">
-      <Reveal>
-        <span className="lbl">(profile)</span>
-        <h2>profile.jpg</h2>
-        <div className="profile">
-          {photo && (
-            <FloatingWindow name="profile.jpg" src={photo}
-              style={{ position: 'relative', width: '100%' }} />
-          )}
-          <div>
-            {TEXT.map((t) => <p key={t}>{t}</p>)}
-            <a className="btn pink" href="https://instagram.com/jonathan.ttv"
-               target="_blank" rel="noopener">
-              <Roll>@jonathan.ttv ↗</Roll>
-            </a>
+      <h2>Perfil</h2>
+      <div className="profile">
+        {photo && (
+          <div className="profile-photo corners">
+            <img src={photo} alt="Retrato de Jonathan Torres" loading="lazy" />
           </div>
+        )}
+        <div>
+          {TEXT.map((t) => <p key={t}>{t}</p>)}
+          <a className="btn" href="https://instagram.com/jonathan.ttv"
+             target="_blank" rel="noopener">
+            <Roll>@jonathan.ttv</Roll>
+          </a>
         </div>
-      </Reveal>
+      </div>
     </section>
   )
 }

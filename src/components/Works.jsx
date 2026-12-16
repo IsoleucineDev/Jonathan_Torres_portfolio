@@ -1,16 +1,15 @@
 import { useState } from 'react'
 import { cats } from '../images'
 import Viewer from './Viewer'
-import Reveal from './Reveal'
 
-// n = número, key = carpeta, t = título
+// key = carpeta de fotos, label = nombre visible
 const CATS = [
-  { n: '01', key: 'moda-editorial', t: 'fashion_editorial' },
-  { n: '02', key: 'producto', t: 'product' },
-  { n: '03', key: 'inmobiliario', t: 'real_estate' },
-  { n: '04', key: 'eventos', t: 'events' },
-  { n: '05', key: 'conciertos', t: 'concerts' },
-  { n: '06', key: 'cosplay', t: 'cosplay' },
+  { key: 'moda-editorial', label: 'Moda y editorial' },
+  { key: 'producto', label: 'Producto' },
+  { key: 'inmobiliario', label: 'Inmobiliario' },
+  { key: 'eventos', label: 'Eventos' },
+  { key: 'conciertos', label: 'Conciertos' },
+  { key: 'cosplay', label: 'Cosplay' },
 ]
 
 export default function Works() {
@@ -18,31 +17,31 @@ export default function Works() {
 
   return (
     <section id="works">
-      <Reveal>
-        <span className="lbl">(works)</span>
-        <h2>works.webp</h2>
-      </Reveal>
+      <h2>Trabajo</h2>
+      <p className="lead">Seis tipos de sesión. Abre uno para ver las fotos.</p>
 
-      <Reveal>
-        <div className="cards">
-          {CATS.map((c) => {
-            const list = cats[c.key] || []
-            if (!list.length) {
-              return <div className="card empty" key={c.key}>{c.n}: {c.t} (espacio libre)</div>
-            }
+      <div className="cards">
+        {CATS.map((c) => {
+          const list = cats[c.key] || []
+          if (!list.length) {
             return (
-              <button className="card" key={c.key} onClick={() => setOpen(c)}>
-                <img src={list[0]} alt="" loading="lazy" />
-                <span className="card-count">{list.length} fotos</span>
-                <span className="card-info">
-                  <span className="card-n">{c.n}</span>
-                  <span className="card-t">{c.t}</span>
-                </span>
-              </button>
+              <div className="card empty" key={c.key}>
+                <span>{c.label}<br />Próximamente</span>
+              </div>
             )
-          })}
-        </div>
-      </Reveal>
+          }
+          return (
+            <button className="card corners" key={c.key} onClick={() => setOpen(c)}
+                    aria-label={`${c.label}, ${list.length} fotos`}>
+              <img src={list[0]} alt="" loading="lazy" />
+              <span className="card-info">
+                <span className="card-t">{c.label}</span>
+                <span className="card-count">{list.length} fotos</span>
+              </span>
+            </button>
+          )
+        })}
+      </div>
 
       {open && <Viewer cat={open} onClose={() => setOpen(null)} />}
     </section>

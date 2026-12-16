@@ -6,7 +6,6 @@ export default function Loader({ onDone }) {
   const [out, setOut] = useState(false) // true = desvanecer
 
   useEffect(() => {
-    // Si el sistema pide menos movimiento, saltamos la animación.
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
       onDone()
       return
@@ -28,14 +27,13 @@ export default function Loader({ onDone }) {
 
   return (
     <div className={'ld' + (out ? ' out' : '')}>
-      <div className="ld-box">
-        {/* La foto se revela desde el centro hacia arriba y abajo. */}
+      <div className="ld-box corners">
         <img
           src={cats.yo?.[0]}
           alt=""
           style={{ clipPath: `inset(${100 - p}% 0 ${100 - p}% 0)` }}
         />
-        <p>loading... {p}%</p>
+        <p>cargando {p}%</p>
       </div>
     </div>
   )

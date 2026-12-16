@@ -14,7 +14,8 @@ export default function App() {
       {loading && <Loader onDone={() => setLoading(false)} />}
       <Header />
       <main>
-        <Hero />
+        {/* ready avisa al hero cuándo animar la entrada del nombre. */}
+        <Hero ready={!loading} />
         <Works />
         <Profile />
         <Contact />

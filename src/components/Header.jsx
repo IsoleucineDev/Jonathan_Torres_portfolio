@@ -168,7 +168,7 @@ export default function Header() {
         </div>
       </header>
 
-      {/* Botón hamburguesa flotante abajo a la derecha y cajón inferior en móvil. */}
+      {/* Botón hamburguesa flotante arriba a la derecha y cajón superior en móvil. */}
       <button
         type="button"
         className={'hd-burger' + (menuOpen ? ' open' : '')}

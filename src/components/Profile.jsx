@@ -12,7 +12,7 @@ export default function Profile() {
       <div className="profile">
         {photo && (
           <div className="profile-photo corners">
-            <img src={photo} alt={t.profile.photoAlt} loading="lazy" />
+            <img src={photo} alt={t.profile.photoAlt} loading="lazy" decoding="async" />
           </div>
         )}
         <div>
@@ -28,6 +28,19 @@ export default function Profile() {
             </a>
           </div>
         </div>
+      </div>
+
+      <div className="workflow" aria-labelledby="workflow-title">
+        <h3 id="workflow-title" className="lbl workflow-title">{t.profile.workflowHeading}</h3>
+        <ol className="workflow-grid">
+          {t.profile.steps.map((step) => (
+            <li key={step.num} className="workflow-step corners">
+              <span className="workflow-num">{step.num}</span>
+              <h4>{step.title}</h4>
+              <p>{step.desc}</p>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   )

@@ -77,11 +77,12 @@ export default function Hero({ ready }) {
 
       <div className="hero-row">
         <p>{t.hero.subtitle}</p>
-        <a className="btn" href="https://instagram.com/jonathan.ttv"
+        <a className="btn" href="#works"><Roll>{t.hero.viewWork}</Roll></a>
+        <a className="btn ghost" href="#contact"><Roll>{t.hero.bookCta}</Roll></a>
+        <a className="btn ghost" href="https://instagram.com/jonathan.ttv"
            target="_blank" rel="noopener">
           <Roll>@jonathan.ttv</Roll>
         </a>
-        <a className="btn ghost" href="#works"><Roll>{t.hero.viewWork}</Roll></a>
         <span className="barcode hero-barcode" aria-hidden="true">photography</span>
       </div>
 

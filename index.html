@@ -21,7 +21,7 @@
 
     <!-- Favicon y tema -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="apple-touch-icon" href="/favicon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <meta name="theme-color" content="#06150F" />
 
     <!-- Open Graph (WhatsApp, LinkedIn, Facebook) -->
@@ -116,6 +116,14 @@
   </head>
   <body>
     <div id="root"></div>
+    <!-- Definición estática para que Netlify detecte el formulario al construir la SPA. -->
+    <form name="cotizacion" netlify netlify-honeypot="bot-field" hidden>
+      <input type="text" name="name" />
+      <input type="text" name="reply" />
+      <input type="text" name="type" />
+      <input type="text" name="when" />
+      <textarea name="message"></textarea>
+    </form>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

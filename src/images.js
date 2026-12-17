@@ -37,8 +37,10 @@ function inferSessionId(filename) {
 }
 
 // cats.cosplay     = todas las fotos (urls) de la categoría, en una lista plana
+// covers.cosplay   = { url, thumb } de portada optimizada para tarjetas y loader
 // sessions.cosplay = lista de subsecciones: [{ id, photos: [{ url, thumb, name }, ...] }, ...]
 export const cats = {}
+export const covers = {}
 export const sessions = {}
 
 Object.entries(files)
@@ -55,6 +57,7 @@ Object.entries(files)
     const id = parts.length > 5 ? parts[4] : inferSessionId(name)
 
     ;(cats[cat] ||= []).push(url)
+    if (!covers[cat]) covers[cat] = { url, thumb }
 
     const list = (sessions[cat] ||= [])
     let session = list.find((s) => s.id === id)

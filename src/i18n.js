@@ -8,7 +8,8 @@ export const LANGS = [
 export const TRANSLATIONS = {
   es: {
     meta: {
-      title: 'Jonathan Torres — fotografía',
+      title: 'Jonathan Torres — Fotógrafo de Moda, Retrato, Editorial y Producto',
+      description: 'Portafolio de Jonathan Torres, fotógrafo de moda, retrato, editorial, producto, inmobiliario, eventos y cosplay. Egresado de la FAD UNAM. Cotiza tu sesión.',
     },
     loader: {
       loading: (p) => `cargando ${p}%`,
@@ -16,6 +17,9 @@ export const TRANSLATIONS = {
     header: {
       logoAria: 'Jonathan Torres, inicio',
       langAria: 'Cambiar idioma',
+      menuOpen: 'Abrir menú',
+      menuClose: 'Cerrar menú',
+      menuAria: 'Navegación principal',
       nav: {
         home: 'inicio',
         works: 'trabajo',
@@ -33,6 +37,7 @@ export const TRANSLATIONS = {
       comingSoon: 'Próximamente',
       photosCount: (n) => `${n} fotos`,
       cardAria: (label, n) => `${label}, ${n} fotos`,
+      coverAlt: (label) => `Fotografía de ${label} por Jonathan Torres`,
       categories: {
         'moda-editorial': 'Moda y editorial',
         retrato: 'Retrato',
@@ -50,6 +55,7 @@ export const TRANSLATIONS = {
       next: 'Next',
       prevPhoto: 'Foto anterior',
       nextPhoto: 'Foto siguiente',
+      photoAlt: (title, catLabel, index, total) => `${title} (${catLabel}) — fotografía ${index} de ${total} por Jonathan Torres`,
       subsections: {
         merkadita: {
           title: 'Merkadita',
@@ -87,7 +93,7 @@ export const TRANSLATIONS = {
     },
     profile: {
       heading: 'Perfil',
-      photoAlt: 'Retrato de Jonathan Torres',
+      photoAlt: 'Retrato de Jonathan Torres, fotógrafo profesional egresado de la FAD UNAM',
       paragraphs: [
         'Soy Jonathan, fotógrafo egresado de la carrera de Diseño y Comunicación Visual de la Facultad de Artes y Diseño de la UNAM. Busco la luz, el momento y el gesto que hacen que una foto se quede.',
         'Moda, editorial, retrato, producto, inmuebles, eventos, conciertos y cosplay. Si tienes una idea, cuéntamela y la convertimos en fotos.',
@@ -102,7 +108,8 @@ export const TRANSLATIONS = {
   },
   en: {
     meta: {
-      title: 'Jonathan Torres — photography',
+      title: 'Jonathan Torres — Fashion, Portrait, Editorial & Product Photographer',
+      description: 'Portfolio of Jonathan Torres, fashion, portrait, editorial, product, real estate, events, and cosplay photographer. Graduated from FAD UNAM. Book your shoot.',
     },
     loader: {
       loading: (p) => `loading ${p}%`,
@@ -110,6 +117,9 @@ export const TRANSLATIONS = {
     header: {
       logoAria: 'Jonathan Torres, home',
       langAria: 'Change language',
+      menuOpen: 'Open menu',
+      menuClose: 'Close menu',
+      menuAria: 'Primary navigation',
       nav: {
         home: 'home',
         works: 'work',
@@ -127,6 +137,7 @@ export const TRANSLATIONS = {
       comingSoon: 'Coming soon',
       photosCount: (n) => `${n} photos`,
       cardAria: (label, n) => `${label}, ${n} photos`,
+      coverAlt: (label) => `${label} photography by Jonathan Torres`,
       categories: {
         'moda-editorial': 'Fashion & editorial',
         retrato: 'Portrait',
@@ -144,6 +155,7 @@ export const TRANSLATIONS = {
       next: 'Next',
       prevPhoto: 'Previous photo',
       nextPhoto: 'Next photo',
+      photoAlt: (title, catLabel, index, total) => `${title} (${catLabel}) — photo ${index} of ${total} by Jonathan Torres`,
       subsections: {
         merkadita: {
           title: 'Merkadita',
@@ -181,7 +193,7 @@ export const TRANSLATIONS = {
     },
     profile: {
       heading: 'Profile',
-      photoAlt: 'Portrait of Jonathan Torres',
+      photoAlt: 'Portrait of Jonathan Torres, professional photographer graduated from FAD UNAM',
       paragraphs: [
         "I'm Jonathan, a photographer graduated in Design and Visual Communication from the Faculty of Arts and Design at UNAM. I look for the light, the moment, and the expression that make a photograph stay with you.",
         "Fashion, editorial, portrait, product, real estate, events, concerts, and cosplay. If you have an idea, tell me about it and we'll turn it into photographs.",

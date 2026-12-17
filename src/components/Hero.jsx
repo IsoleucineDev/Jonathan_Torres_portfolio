@@ -82,6 +82,7 @@ export default function Hero({ ready }) {
           <Roll>@jonathan.ttv</Roll>
         </a>
         <a className="btn ghost" href="#works"><Roll>{t.hero.viewWork}</Roll></a>
+        <span className="barcode hero-barcode" aria-hidden="true">photography</span>
       </div>
 
       <Marquee />

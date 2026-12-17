@@ -20,12 +20,13 @@ export default function LangProvider({ children }) {
   useEffect(() => {
     document.documentElement.lang = lang
     document.title = t.meta.title
+    document.querySelector('meta[name="description"]')?.setAttribute('content', t.meta.description)
     try {
       localStorage.setItem(STORAGE_KEY, lang)
     } catch {
       // Ignorar errores de almacenamiento.
     }
-  }, [lang, t.meta.title])
+  }, [lang, t.meta.title, t.meta.description])
 
   return (
     <LangContext.Provider value={{ lang, setLang, t }}>

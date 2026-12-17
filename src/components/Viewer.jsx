@@ -53,8 +53,14 @@ export default function Viewer({ cat, onClose }) {
   if (!session || !photos.length) return null
 
   const current = photos[f] || photos[0]
-  const prevThumb = list[(s - 1 + n) % n].photos[0].thumb
-  const nextThumb = list[(s + 1) % n].photos[0].thumb
+  const prevIdx = (s - 1 + n) % n
+  const nextIdx = (s + 1) % n
+  const prevSession = list[prevIdx]
+  const nextSession = list[nextIdx]
+  const prevThumb = prevSession.photos[0].thumb
+  const nextThumb = nextSession.photos[0].thumb
+  const prevTitle = t.viewer.subsections[prevSession.id]?.title || prevSession.id.replace(/[-_]/g, ' ')
+  const nextTitle = t.viewer.subsections[nextSession.id]?.title || nextSession.id.replace(/[-_]/g, ' ')
   const sub = t.viewer.subsections[session.id]
   const title = sub?.title || session.id.replace(/[-_]/g, ' ')
   const desc = sub?.desc
@@ -80,18 +86,21 @@ export default function Viewer({ cat, onClose }) {
 
       {/* Miniaturas de la subsección (barra izquierda en escritorio, tira horizontal en celular). */}
       <div className="ov-thumbs" ref={thumbsRef}>
-        {photos.map((p, j) => (
-          <img
-            key={p.url}
-            src={p.thumb}
-            alt={p.name}
-            title={p.name}
-            loading="lazy"
-            decoding="async"
-            className={j === f ? 'on' : ''}
-            onClick={() => setF(j)}
-          />
-        ))}
+        {photos.map((p, j) => {
+          const photoAlt = t.viewer.photoAlt(title, cat.label, j + 1, photos.length)
+          return (
+            <img
+              key={p.url}
+              src={p.thumb}
+              alt={photoAlt}
+              title={photoAlt}
+              loading="lazy"
+              decoding="async"
+              className={j === f ? 'on' : ''}
+              onClick={() => setF(j)}
+            />
+          )
+        })}
       </div>
 
       {/* Foto grande en alta resolución con soporte de swipe y controles en la barra. */}
@@ -114,7 +123,12 @@ export default function Viewer({ cat, onClose }) {
             </span>
           </div>
           {/* key repite la animación de entrada al cambiar de foto. */}
-          <img key={current.url} src={current.url} alt={current.name} decoding="async" />
+          <img
+            key={current.url}
+            src={current.url}
+            alt={t.viewer.photoAlt(title, cat.label, f + 1, photos.length)}
+            decoding="async"
+          />
         </div>
       </div>
 
@@ -145,8 +159,14 @@ export default function Viewer({ cat, onClose }) {
 
       {n > 1 && (
         <div className="ov-nav">
-          <button onClick={() => go(-1)}><img src={prevThumb} alt="" decoding="async" /><span>{t.viewer.prev}</span></button>
-          <button onClick={() => go(1)}><img src={nextThumb} alt="" decoding="async" /><span>{t.viewer.next}</span></button>
+          <button type="button" onClick={() => go(-1)} aria-label={`${t.viewer.prev}: ${prevTitle}`}>
+            <img src={prevThumb} alt="" decoding="async" />
+            <span>{t.viewer.prev}</span>
+          </button>
+          <button type="button" onClick={() => go(1)} aria-label={`${t.viewer.next}: ${nextTitle}`}>
+            <img src={nextThumb} alt="" decoding="async" />
+            <span>{t.viewer.next}</span>
+          </button>
         </div>
       )}
     </div>

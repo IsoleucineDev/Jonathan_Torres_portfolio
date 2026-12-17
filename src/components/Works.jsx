@@ -37,7 +37,7 @@ export default function Works() {
           return (
             <button className="card corners" key={key} onClick={() => setOpenKey(key)}
                     aria-label={t.works.cardAria(label, list.length)}>
-              <img src={list[0]} alt="" loading="lazy" />
+              <img src={list[0]} alt={t.works.coverAlt(label)} loading="lazy" />
               <span className="card-info">
                 <span className="card-t">{label}</span>
                 <span className="card-count">{t.works.photosCount(list.length)}</span>

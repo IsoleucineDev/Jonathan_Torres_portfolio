@@ -33,6 +33,7 @@ export default function Loader({ onDone }) {
         <img
           src={cats.yo?.[0]}
           alt=""
+          aria-hidden="true"
           style={{ clipPath: `inset(${100 - p}% 0 ${100 - p}% 0)` }}
         />
         <p>{t.loader.loading(p)}</p>

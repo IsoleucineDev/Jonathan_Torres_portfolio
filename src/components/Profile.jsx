@@ -1,25 +1,22 @@
 import { cats } from '../images'
+import { useLang } from '../i18n'
 import Roll from './Roll'
 
-const TEXT = [
-  'Soy Jonathan, fotógrafo. Busco la luz, el momento y el gesto que hacen que una foto se quede.',
-  'Moda, editorial, producto, inmuebles, eventos, conciertos y cosplay. Si tienes una idea, cuéntamela y la convertimos en fotos.',
-]
-
 export default function Profile() {
+  const { t } = useLang()
   const photo = (cats.yo || [])[1] || (cats.yo || [])[0]
 
   return (
     <section id="profile">
-      <h2>Perfil</h2>
+      <h2>{t.profile.heading}</h2>
       <div className="profile">
         {photo && (
           <div className="profile-photo corners">
-            <img src={photo} alt="Retrato de Jonathan Torres" loading="lazy" />
+            <img src={photo} alt={t.profile.photoAlt} loading="lazy" />
           </div>
         )}
         <div>
-          {TEXT.map((t) => <p key={t}>{t}</p>)}
+          {t.profile.paragraphs.map((p) => <p key={p}>{p}</p>)}
           <div className="links">
             <a className="btn" href="https://instagram.com/jonathan.ttv"
                target="_blank" rel="noopener">

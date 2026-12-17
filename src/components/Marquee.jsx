@@ -1,21 +1,21 @@
-import { cats } from '../images'
+import moda from '../assets/thumbs/moda-editorial/gyaru 43.jpg.webp'
+import producto from '../assets/thumbs/producto/Jonathan_HAMBURGUESA_web.jpg.webp'
+import inmobiliario from '../assets/thumbs/inmobiliario/gym 52.jpg.webp'
+import eventos from '../assets/thumbs/eventos/desfile_5.jpg.webp'
+import conciertos from '../assets/thumbs/conciertos/merkadita_120.jpg.webp'
+import cosplay from '../assets/thumbs/cosplay/boom_mania_30.jpg.webp'
 
-const ORDER = ['producto', 'cosplay', 'eventos', 'moda-editorial', 'conciertos', 'inmobiliario']
+const FEATURED = [moda, producto, inmobiliario, eventos, conciertos, cosplay]
 
 export default function Marquee() {
-  // Reparte: 1ª foto de cada categoría, luego la 2ª de cada una, luego la 3ª.
-  const photos = [0, 1, 2]
-    .flatMap((i) => ORDER.map((c) => (cats[c] || [])[i]))
-    .filter(Boolean)
-
-  if (!photos.length) return null
+  // Repetimos la selección para llenar pantallas anchas y hacer loop sin salto.
+  const half = [...FEATURED, ...FEATURED]
 
   return (
     <div className="viewport">
       <div className="track">
-        {/* Duplicadas para que el loop no tenga salto. */}
-        {[...photos, ...photos].map((src, i) => (
-          <img key={i} src={src} alt="" />
+        {[...half, ...half].map((src, i) => (
+          <img key={i} src={src} alt="" decoding="async" />
         ))}
       </div>
     </div>

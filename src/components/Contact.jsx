@@ -1,25 +1,26 @@
+import { useLang } from '../i18n'
 import Roll from './Roll'
 
 const EMAIL = 'tvjonathan42@gmail.com'
 
 // 52 = código de México. Va sin espacios ni signo +.
 const WA_NUMBER = '525568833579'
-// Mensaje que aparece escrito en el chat; la persona puede editarlo antes de enviar.
-const WA_TEXT = 'Hola Jonathan, vi tu portafolio y me gustaría cotizar una sesión.'
-// encodeURIComponent convierte espacios y acentos a un formato válido para la URL.
-const WA_LINK = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(WA_TEXT)}`
 
 export default function Contact() {
+  const { t } = useLang()
+  // encodeURIComponent convierte espacios y acentos a un formato válido para la URL.
+  const waLink = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(t.contact.waText)}`
+
   return (
     <>
       <section id="contact">
-        <h2>Contacto</h2>
-        <p className="lead">Cuéntame qué quieres fotografiar y para cuándo.</p>
+        <h2>{t.contact.heading}</h2>
+        <p className="lead">{t.contact.lead}</p>
 
         <a className="mail" href={`mailto:${EMAIL}`}><Roll>{EMAIL}</Roll></a>
 
         <div className="links">
-          <a className="btn" href={WA_LINK} target="_blank" rel="noopener">
+          <a className="btn" href={waLink} target="_blank" rel="noopener">
             <Roll>WhatsApp</Roll>
           </a>
           <a className="btn ghost" href="https://instagram.com/jonathan.ttv"
@@ -36,7 +37,7 @@ export default function Contact() {
       <footer className="ft">
         <span>© 2026 Jonathan Torres</span>
         <span>
-          Desarrollado por{' '}
+          {t.contact.developedBy}{' '}
           <a href="https://isoleucinedev.netlify.app/" target="_blank" rel="noopener">
             IsoleucineDev
           </a>

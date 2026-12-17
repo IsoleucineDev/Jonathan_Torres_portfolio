@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react'
 import { cats } from '../images'
+import { useLang } from '../i18n'
 
 export default function Loader({ onDone }) {
+  const { t } = useLang()
   const [p, setP] = useState(0)         // porcentaje de 0 a 100
   const [out, setOut] = useState(false) // true = desvanecer
 
@@ -33,7 +35,7 @@ export default function Loader({ onDone }) {
           alt=""
           style={{ clipPath: `inset(${100 - p}% 0 ${100 - p}% 0)` }}
         />
-        <p>cargando {p}%</p>
+        <p>{t.loader.loading(p)}</p>
       </div>
     </div>
   )

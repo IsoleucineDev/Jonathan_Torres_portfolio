@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import LangProvider from './components/LangProvider'
 import Loader from './components/Loader'
 import Header from './components/Header'
 import Hero from './components/Hero'
@@ -10,7 +11,7 @@ export default function App() {
   const [loading, setLoading] = useState(true)
 
   return (
-    <>
+    <LangProvider>
       {loading && <Loader onDone={() => setLoading(false)} />}
       <Header />
       <main>
@@ -20,6 +21,6 @@ export default function App() {
         <Profile />
         <Contact />
       </main>
-    </>
+    </LangProvider>
   )
 }

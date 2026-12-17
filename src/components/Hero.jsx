@@ -1,9 +1,11 @@
 import { useEffect, useRef } from 'react'
+import { useLang } from '../i18n'
 import Marquee from './Marquee'
 import Roll from './Roll'
 
 // ready = true cuando termina la pantalla de carga (dispara la entrada del nombre).
 export default function Hero({ ready }) {
+  const { t } = useLang()
   const root = useRef(null) // la sección
   const af = useRef(null)   // el cuadro de enfoque
   const title = useRef(null) // el h1
@@ -74,12 +76,12 @@ export default function Hero({ ready }) {
       </h1>
 
       <div className="hero-row">
-        <p>Fotografía de moda, retrato, editorial y producto.</p>
+        <p>{t.hero.subtitle}</p>
         <a className="btn" href="https://instagram.com/jonathan.ttv"
            target="_blank" rel="noopener">
           <Roll>@jonathan.ttv</Roll>
         </a>
-        <a className="btn ghost" href="#works"><Roll>Ver trabajo</Roll></a>
+        <a className="btn ghost" href="#works"><Roll>{t.hero.viewWork}</Roll></a>
       </div>
 
       <Marquee />
